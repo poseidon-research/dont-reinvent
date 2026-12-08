@@ -10,7 +10,7 @@ Left alone, coding agents often hand-write their own date parsers, retry loops, 
 - **follow supply-chain basics:** use the project's package manager, commit lockfiles, and never pipe scripts into a shell;
 - **report every new dependency** with its version, license, the alternatives considered and how it was checked.
 
-The full rules are in [`rules/core.md`](rules/core.md), with a table of common defaults per language in [`rules/defaults.md`](rules/defaults.md).
+The rules are language-agnostic, so the same file works for any language or platform. The full text is in [`rules/core.md`](rules/core.md).
 
 ## Install
 
@@ -33,8 +33,6 @@ Set `BASE` first:
 BASE=https://raw.githubusercontent.com/poseidon-research/dont-reinvent/main
 ```
 
-Windsurf limits each rule file to 6,000 characters, so its file has the core rules without the defaults table.
-
 The Claude Code skill (`vet-dependency`) is a step-by-step vetting procedure that Claude loads when it is about to add a dependency or hand-write a solved problem. Use it alongside `CLAUDE.md` or on its own.
 
 ## Customize
@@ -53,7 +51,7 @@ Edit only the files in `rules/`, then regenerate every tool file:
 python3 scripts/sync.py
 ```
 
-CI runs `python3 scripts/sync.py --check` and fails if the generated files are out of date. Before you add a package to `rules/defaults.md`, check its status on deps.dev, as the rules themselves require.
+CI runs `python3 scripts/sync.py --check` and fails if the generated files are out of date.
 
 ## License
 

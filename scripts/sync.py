@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate every tool-specific instruction file from rules/.
 
-rules/core.md, rules/defaults.md and rules/skill.md are the only files to edit.
+rules/core.md and rules/skill.md are the only files to edit.
 Run `python3 scripts/sync.py` after changing them, or `--check` to fail when
 the generated files are stale (used in CI).
 """
@@ -13,31 +13,29 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = "<!-- Generated from rules/ by scripts/sync.py: https://github.com/poseidon-research/dont-reinvent -->\n\n"
 
 core = (ROOT / "rules/core.md").read_text()
-defaults = (ROOT / "rules/defaults.md").read_text()
 skill = (ROOT / "rules/skill.md").read_text()
-full = core + "\n" + defaults
 
 TARGETS = {
     # Cross-tool standard (Codex, Cursor, Copilot coding agent, Jules, Amp, ...)
-    "AGENTS.md": SOURCE + full,
+    "AGENTS.md": SOURCE + core,
     # Claude Code
-    "CLAUDE.md": SOURCE + full,
+    "CLAUDE.md": SOURCE + core,
     ".claude/skills/vet-dependency/SKILL.md": skill,
     # Cursor
     ".cursor/rules/dont-reinvent.mdc": (
         "---\n"
         "description: Prefer proven open-source tools over hand-written code\n"
         "alwaysApply: true\n"
-        "---\n\n" + full
+        "---\n\n" + core
     ),
     # GitHub Copilot
-    ".github/copilot-instructions.md": SOURCE + full,
-    # Windsurf caps each rule file at 6,000 characters, so it gets the core rules only.
+    ".github/copilot-instructions.md": SOURCE + core,
+    # Windsurf caps each rule file at 6,000 characters.
     ".windsurf/rules/dont-reinvent.md": "---\ntrigger: always_on\n---\n\n" + core,
     # Gemini CLI
-    "GEMINI.md": SOURCE + full,
+    "GEMINI.md": SOURCE + core,
     # Cline
-    ".clinerules/dont-reinvent.md": SOURCE + full,
+    ".clinerules/dont-reinvent.md": SOURCE + core,
 }
 
 WINDSURF_LIMIT = 6000
