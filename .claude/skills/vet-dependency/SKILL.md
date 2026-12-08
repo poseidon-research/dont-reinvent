@@ -7,20 +7,20 @@ description: Find and vet a proven open-source package before writing non-trivia
 
 Follow these steps before you hand-write a solved problem or add any new package.
 
-1. **Look in the project first.** Read the manifests (`package.json`, `pyproject.toml`, `requirements*.txt`, `go.mod`, `Cargo.toml`, `pom.xml`) and search the code for an existing dependency or utility that already does the job. If one exists, use it and stop.
+1. **Look in the project first.** Read the project's dependency manifests and lockfiles, and search the code for an existing dependency or utility that already does the job. If one exists, use it and stop.
 2. **Check the standard library.** If it covers the need cleanly, use it and stop.
 3. **List two or three candidates.** Prefer the ecosystem default and anything the project's other dependencies already use.
 4. **Verify each candidate exists under that exact name.** Confirm on the registry that the name, publisher and source repository match. Never install a name you only remember.
 5. **Check health, license and security.**
 
    ```sh
-   curl -s https://api.deps.dev/v3/systems/<npm|pypi|go|cargo|maven|nuget>/packages/<name>
+   curl -s https://api.deps.dev/v3/systems/<npm|pypi|go|cargo|maven|nuget|rubygems>/packages/<name>
    curl -s -X POST https://api.osv.dev/v1/query \
-     -d '{"package":{"name":"<name>","ecosystem":"<npm|PyPI|Go|crates.io|Maven|NuGet>"},"version":"<version>"}'
+     -d '{"package":{"name":"<name>","ecosystem":"<OSV ecosystem name, e.g. PyPI, npm, Maven, Packagist, Pub, Hex>"},"version":"<version>"}'
    curl -s https://api.securityscorecards.dev/projects/github.com/<owner>/<repo>
    ```
 
-   Reject a candidate if it is archived or deprecated, has had no release in about 12 months, has unpatched vulnerabilities, or has a license incompatible with the project. Ask the user before adding GPL, AGPL, LGPL, SSPL, BUSL or unlicensed code.
+   Reject a candidate if it is archived or deprecated, looks abandoned (no release or real commit in about 12 months, and issues go unanswered), has unpatched vulnerabilities, or has a license incompatible with the project. Ask the user before adding GPL, AGPL, LGPL, SSPL, BUSL or unlicensed code.
 6. **Weigh its footprint.** Count the transitive dependencies it would add, and prefer the smallest candidate that fully fits.
 7. **Install it with the project's package manager**, pinned the way the project pins, and commit the lockfile.
 8. **Read the documentation for the installed version** before writing code against it.

@@ -40,20 +40,20 @@ When two candidates pass, prefer the ecosystem default, or the one the project's
 
 ## How to check
 
+Use these services; between them they cover every major package ecosystem.
+
 ```sh
-# Metadata, license, dependents (systems: npm, pypi, go, cargo, maven, nuget)
-curl -s https://api.deps.dev/v3/systems/pypi/packages/requests
-# Known vulnerabilities for a specific version
+# Metadata, license and dependents. <system>: npm, pypi, go, cargo, maven, nuget or rubygems
+curl -s https://api.deps.dev/v3/systems/<system>/packages/<name>
+# Known vulnerabilities in a specific version. OSV covers these ecosystems and many more,
+# including Packagist, Pub, Hex, SwiftURL, CRAN and Linux distributions.
 curl -s -X POST https://api.osv.dev/v1/query \
-  -d '{"package":{"name":"requests","ecosystem":"PyPI"},"version":"2.32.3"}'
-# OpenSSF Scorecard for the source repo
-curl -s https://api.securityscorecards.dev/projects/github.com/psf/requests
-# Registries
-npm view <pkg> version license time.modified
-pip index versions <pkg>
-cargo info <crate>
-go list -m -versions <module>
+  -d '{"package":{"name":"<name>","ecosystem":"<ecosystem>"},"version":"<version>"}'
+# OpenSSF Scorecard for the source repository
+curl -s https://api.securityscorecards.dev/projects/github.com/<owner>/<repo>
 ```
+
+For anything deps.dev doesn't cover, check the ecosystem's own registry, using its CLI or its website, for the latest release date, license, publisher and source repository.
 
 Without network access, say you could not verify, and choose the best-known option. Never invent statistics.
 
